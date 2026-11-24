@@ -35,10 +35,10 @@ export function HeaderAr({ b }: { b: SiteBindings }) {
           <a href={b.to("#contact")} style={{ color: "#141414", textDecoration: "none", padding: "8px 0" }}>{"تواصل معنا"}</a>{" "}</nav>{" "}
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px" }} className="site-actions">{" "}
           <a href={b.altLocaleHref} lang="en" style={{ fontFamily: "'Manrope', sans-serif", fontSize: "15px", fontWeight: "700", color: "#141414", textDecoration: "none", padding: "8px 4px" }}>{"English"}</a>{" "}
-          <a href="tel:0112662266" style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "700", color: "#141414", textDecoration: "none", padding: "8px 0" }}>
+          <a href="tel:920019796" style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "700", color: "#141414", textDecoration: "none", padding: "8px 0" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 3.5h3.5l2 5-2.4 1.5a11 11 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"></path></svg>
-            <bdi dir="ltr">{"011 266 2266"}</bdi></a>{" "}
+            <bdi dir="ltr">{"920019796"}</bdi></a>{" "}
           <a href={b.to("#request")} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px", borderRadius: "10px", background: "#141414", color: "#FFFFFF", fontWeight: "700", textDecoration: "none", boxSizing: "border-box", minHeight: "46px", padding: "0 20px", fontSize: "14px" }}>{"قدّم طلب استقدام"}</a>{" "}</div>{" "}</div>{" "}</header>
   );
 }
@@ -89,10 +89,7 @@ export function ContactAr({ b }: { b: SiteBindings }) {
                 <div style={{ minWidth: "0" }}>
                   <p style={{ margin: "0", fontSize: "12px", fontWeight: "800", letterSpacing: "0", textTransform: "uppercase", color: "#5C5A55" }}>{"الجوال"}</p>
                   <p style={{ margin: "3px 0 0", fontSize: "15px", fontWeight: "600", lineHeight: "1.5", color: "#141414" }}>
-                    <bdi dir="ltr">{"055 426 2255"}</bdi>{" · "}
-                    <bdi dir="ltr">{"055 426 2277"}</bdi>{" · "}
-                    <bdi dir="ltr">{"055 426 2288"}</bdi>{" · "}
-                    <bdi dir="ltr">{"056 888 8044"}</bdi></p></div></div>{" "}
+                    <bdi dir="ltr">{"920019796"}</bdi></p></div></div>{" "}
               <div style={{ display: "flex", gap: "16px", padding: "14px 0", borderBottom: "1px solid #E4DCCB" }}>
                 <span style={{ flex: "0 0 auto", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "42px", height: "42px", borderRadius: "12px", background: "#141414", color: "#F5C518" }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -204,8 +201,8 @@ export function FooterAr({ b }: { b: SiteBindings }) {
             <a href={b.to("#services")} style={{ color: "#CFCAC0", textDecoration: "none", fontSize: "15px", padding: "3px 0" }}>{"نقل الخدمات"}</a></div>{" "}
           <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0" }}>
             <p style={{ margin: "0 0 6px", fontSize: "12px", fontWeight: "800", letterSpacing: "0", textTransform: "uppercase", color: "#F5C518" }}>{"تواصل معنا"}</p>{" "}
-            <a href="tel:0112662266" style={{ color: "#FFFFFF", textDecoration: "none", fontSize: "18px", fontWeight: "800", padding: "3px 0" }}>
-              <bdi dir="ltr">{"011 266 2266"}</bdi></a>{" "}
+            <a href="tel:920019796" style={{ color: "#FFFFFF", textDecoration: "none", fontSize: "18px", fontWeight: "800", padding: "3px 0" }}>
+              <bdi dir="ltr">{"920019796"}</bdi></a>{" "}
             <a href="mailto:info@araqah.com" style={{ color: "#CFCAC0", textDecoration: "none", fontSize: "15px", padding: "3px 0" }}>{"info@araqah.com"}</a>{" "}
             <p style={{ margin: "4px 0 0", fontSize: "14px", lineHeight: "1.55", color: "#CFCAC0" }}>{"2533 طريق الإمام سعود بن فيصل، حي حطين، الرياض 13518"}</p>{" "}
             <div style={{ marginTop: "10px", display: "flex", flexWrap: "wrap", gap: "10px" }}>
@@ -266,7 +263,7 @@ export default function LandingAr({ b }: { b: LandingBindings }) {
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{"دفع آمن عبر مدى و Apple Pay"}</div>{" "}</div>{" "}</div>{" "}
           <div style={{ flex: "1 1 460px", minWidth: "0", position: "relative" }}>{" "}
-            <Image alt="عاملتان منزليتان من عراقة تنظفان صالة منزل أسرة" style={{ display: "block", width: "100%", objectFit: "cover", height: "500px", borderRadius: "28px", objectPosition: "60% center" }} src="/images/hero-living-room.jpg" width={1300} height={730} sizes="(max-width: 1100px) 100vw, 620px" priority />{" "}
+            <Image alt="أسرة تستقبلها عاملة من عراقة تقدّم الشاي بجانب المسبح" style={{ display: "block", width: "100%", objectFit: "cover", height: "500px", borderRadius: "28px", objectPosition: "60% center" }} src="/images/family-pool.jpg" width={1300} height={866} sizes="(max-width: 1100px) 100vw, 620px" priority />{" "}
             <div style={{ position: "absolute", right: "-24px", bottom: "40px", width: "300px", maxWidth: "86%", background: "#FFFFFF", borderRadius: "18px", padding: "20px", boxShadow: "0 24px 60px rgba(20,20,20,0.18)", boxSizing: "border-box" }}>{" "}
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "40px", height: "40px", borderRadius: "10px", background: "#F5C518", color: "#141414" }}>
@@ -286,7 +283,7 @@ export default function LandingAr({ b }: { b: LandingBindings }) {
                 <span style={{ height: "6px", borderRadius: "3px", background: "#ECE6DA" }}></span>{" "}
                 <span style={{ height: "6px", borderRadius: "3px", background: "#ECE6DA" }}></span>{" "}</div>{" "}</div>{" "}
             <div style={{ position: "absolute", left: "-18px", bottom: "-28px", width: "190px", height: "150px", borderRadius: "20px", overflow: "hidden", border: "6px solid #FAF7F0", boxShadow: "0 18px 44px rgba(20,20,20,0.18)" }}>
-              <Image alt="مربية تقرأ مع طفلين صغيرين" style={{ display: "block", width: "100%", objectFit: "cover", height: "100%" }} src="/images/nanny.jpg" width={678} height={452} sizes="(max-width: 700px) 100vw, 320px" /></div>{" "}
+              <Image alt="مربية تقرأ مع طفلين صغيرين" style={{ display: "block", width: "100%", objectFit: "cover", height: "100%" }} src="/images/hero-storytime.jpg" width={900} height={600} sizes="(max-width: 700px) 100vw, 320px" /></div>{" "}
             <div style={{ position: "absolute", left: "24px", top: "28px", display: "flex", alignItems: "center", gap: "10px", background: "#F5C518", color: "#141414", borderRadius: "14px", padding: "12px 16px", boxShadow: "0 16px 40px rgba(20,20,20,0.2)" }}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6z"></path>
@@ -310,7 +307,7 @@ export default function LandingAr({ b }: { b: LandingBindings }) {
       <section id="about" style={{ padding: "48px 0", background: "#FFFFFF", borderTop: "1px solid #E4DCCB", borderBottom: "1px solid #E4DCCB" }}>{" "}
         <div style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>{" "}
           <div style={{ flex: "1 1 440px", minWidth: "0", position: "relative" }}>{" "}
-            <Image alt="فريق خدمة عملاء عراقة يجيب على اتصالات الأسر" style={{ display: "block", width: "100%", objectFit: "cover", height: "480px", borderRadius: "24px", objectPosition: "center 30%" }} src="/images/about-team.jpg" width={1300} height={682} sizes="(max-width: 1100px) 100vw, 600px" />{" "}
+            <Image alt="اثنان من فريق عراقة يراجعان طلبًا على جهاز لوحي" style={{ display: "block", width: "100%", objectFit: "cover", height: "480px", borderRadius: "24px", objectPosition: "center 30%" }} src="/images/about-meeting.jpg" width={1300} height={866} sizes="(max-width: 1100px) 100vw, 600px" />{" "}
             <div style={{ position: "absolute", left: "20px", bottom: "20px", display: "inline-flex", alignItems: "center", gap: "10px", padding: "12px 16px", borderRadius: "12px", background: "#141414", color: "#FFFFFF", fontSize: "13px", fontWeight: "700" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5C518" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6z"></path>
@@ -394,7 +391,7 @@ export default function LandingAr({ b }: { b: LandingBindings }) {
   <div className="svc-track" ref={b.slider.ref} onScroll={b.slider.onScroll} onTouchStart={b.slider.touch} role="group" aria-roledescription="carousel" aria-label={b.slider.labels.region} tabIndex={0}>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", overflow: "hidden", background: "#FFFFFF", border: "1px solid #E4DCCB", borderRadius: "22px" }} className="svc-slide">{" "}
                   <div style={{ position: "relative", minWidth: "0", minHeight: "280px" }}>
-                    <Image alt="عامل من عراقة ينظّف غرفة معيشة أنيقة للأسرة" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} src="/images/elegant-living-room.jpg" width={1300} height={714} sizes="(max-width: 700px) 100vw, 640px" /></div>{" "}
+                    <Image alt="عاملة منزلية تنظّف طاولة غرفة المعيشة بينما تسترخي سيدة على الأريكة" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} src="/images/recruitment-card.jpg" width={1300} height={866} sizes="(max-width: 700px) 100vw, 640px" /></div>{" "}
                   <div style={{ minWidth: "0", display: "flex", flexDirection: "column", padding: "34px 36px" }}>{" "}
                     <span style={{ fontSize: "12px", fontWeight: "800", letterSpacing: "0.08em", color: "#5C5A55" }}>{"خدمة 01"}</span>{" "}
                     <h3 style={{ margin: "12px 0 0", fontFamily: "'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif", fontSize: "30px", fontWeight: "600", lineHeight: "1.2", color: "#141414" }}>{"خدمات الاستقدام"}</h3>{" "}

@@ -28,14 +28,14 @@ JOBS = [
 IMAGES = {
     "f9c807af440d7e418321b768ec6ed127": ("/images/araqah-logo.png", 128, 46, None, True),
     "892043b87c3cf26dc53a3ec96d20943a": ("/images/araqah-logo-footer.png", 230, 115, None, False),
-    "61b14d552eaad58808b82f223469c8f4": ("/images/hero-living-room.jpg", 1300, 730, "(max-width: 1100px) 100vw, 620px", True),
-    "baf7db43a1cfa46ab7a3b8cacf2989e4": ("/images/nanny.jpg", 678, 452, "(max-width: 700px) 100vw, 320px", False),
-    "237ea511f97a9ef3db46929e13728c61": ("/images/about-team.jpg", 1300, 682, "(max-width: 1100px) 100vw, 600px", False),
+    "61b14d552eaad58808b82f223469c8f4": ("/images/family-pool.jpg", 1300, 866, "(max-width: 1100px) 100vw, 620px", True),
+    "baf7db43a1cfa46ab7a3b8cacf2989e4": ("/images/hero-storytime.jpg", 900, 600, "(max-width: 700px) 100vw, 320px", False),
+    "237ea511f97a9ef3db46929e13728c61": ("/images/about-meeting.jpg", 1300, 866, "(max-width: 1100px) 100vw, 600px", False),
     "5d69dfce2fe56587a076e8457c5328b2": ("/images/housemaid.jpg", 612, 408, "(max-width: 700px) 100vw, 320px", False),
     "f72ecdee301a4b48dcb61e858852a1d8": ("/images/family-pool.jpg", 1300, 866, "(max-width: 700px) 100vw, 640px", False),
     "d927c47796f06ca9a7888db8f9351173": ("/images/driver.jpg", 1125, 750, "(max-width: 700px) 100vw, 320px", False),
     "4cb8a84df71510da70b780f15d67e32a": ("/images/caregiver.jpg", 652, 471, "(max-width: 700px) 100vw, 320px", False),
-    "39f65bfc5505f71cb1e5b03831353d22": ("/images/elegant-living-room.jpg", 1300, 714, "(max-width: 700px) 100vw, 640px", False),
+    "39f65bfc5505f71cb1e5b03831353d22": ("/images/recruitment-card.jpg", 1300, 866, "(max-width: 700px) 100vw, 640px", False),
     "f72b8ddc1f19664a767968df959a4027": ("/images/special-needs.jpg", 1000, 667, "(max-width: 700px) 100vw, 320px", False),
 }
 
