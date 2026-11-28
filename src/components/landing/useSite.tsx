@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import type { FormChoices } from "@/lib/options";
-import { normalizeSaudiMobile, type Locale } from "@/lib/requests";
+import { isEmail, normalizeSaudiMobile, type Locale } from "@/lib/requests";
 import { SERVICES, SERVICE_SLUGS, type ServiceSlug } from "@/lib/services";
 import { copy } from "./copy";
 import SuccessModal from "./SuccessModal";
@@ -126,6 +126,12 @@ export function useSite({ locale, page, altPath = "", choices = NO_CHOICES, serv
         (form.elements.namedItem("phone") as HTMLInputElement | null)?.focus();
         return;
       }
+      const email = (data.email ?? "").trim();
+      if (email ? !isEmail(email) : data.contact === "email") {
+        setFormError(t.errors.email);
+        (form.elements.namedItem("email") as HTMLInputElement | null)?.focus();
+        return;
+      }
       setFormError(null);
       setSubmitting(true);
       try {
@@ -143,6 +149,8 @@ export function useSite({ locale, page, altPath = "", choices = NO_CHOICES, serv
           setTrackingCode(json.trackingCode);
         } else if (json.error === "invalid_phone") {
           setFormError(t.errors.phone);
+        } else if (json.error === "invalid_email") {
+          setFormError(t.errors.email);
         } else if (json.error === "invalid_name") {
           setFormError(t.errors.name);
         } else {

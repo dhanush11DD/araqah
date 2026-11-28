@@ -12,29 +12,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   const user = await requireAdmin();
   const groups: { title: string; items: NavItem[] }[] = [
     { title: "Overview", items: [{ href: "/admin", label: "Dashboard", icon: icons.home, exact: true }] },
-    {
-      title: "Customers",
-      items: [
-        { href: "/admin/requests", label: "Requests", icon: icons.users },
-        { href: "/admin/payments", label: "Payment links", icon: icons.link },
-      ],
-    },
-    {
-      title: "Website",
-      items: [
-        { href: "/admin/form-options", label: "Form options", icon: icons.list },
-        { href: "/admin/mail", label: "Mail templates", icon: icons.mail },
-      ],
-    },
-    ...(user.role === "admin"
-      ? [{
-          title: "Settings",
-          items: [
-            { href: "/admin/mail-server", label: "Mail server", icon: icons.server },
-            { href: "/admin/payment-gateway", label: "Payment gateway", icon: icons.card },
-          ],
-        }]
-      : []),
+    { title: "Customers", items: [{ href: "/admin/requests", label: "Requests", icon: icons.users }] },
     {
       title: "System",
       items: [

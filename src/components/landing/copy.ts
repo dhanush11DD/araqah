@@ -12,6 +12,7 @@ export const copy = {
     errors: {
       name: "Please enter your full name.",
       phone: "Please enter a valid Saudi mobile number starting with 05.",
+      email: "Please enter a valid email address. It is needed to contact you by email.",
       rateLimited: "Too many attempts. Please wait a few minutes and try again.",
       generic: "Something went wrong. Please try again or call us on 011 266 2266.",
     },
@@ -58,6 +59,7 @@ export const copy = {
     errors: {
       name: "يرجى إدخال الاسم الكامل.",
       phone: "يرجى إدخال رقم جوال سعودي صحيح يبدأ بـ 05.",
+      email: "يرجى إدخال بريد إلكتروني صحيح، فهو مطلوب للتواصل معك عبر البريد.",
       rateLimited: "محاولات كثيرة. يرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.",
       generic: "حدث خطأ ما، يرجى المحاولة مرة أخرى أو الاتصال بنا على 011 266 2266.",
     },

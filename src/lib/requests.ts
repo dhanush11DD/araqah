@@ -19,6 +19,8 @@ function toLatinDigits(value: string) {
   return value.replace(ARABIC_DIGITS, (d) => String((d.charCodeAt(0) & 0xf) % 10));
 }
 
+export const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
 /** Returns a Saudi mobile number as +9665XXXXXXXX, or null when it is not one. */
 export function normalizeSaudiMobile(input: string): string | null {
   const digits = toLatinDigits(input).replace(/[\s\-().]/g, "");

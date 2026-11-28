@@ -40,7 +40,7 @@ IMAGES = {
 }
 
 # Request form fields, in the order they appear in the design.
-TEXT_INPUTS = [("fullName", "name"), ("phone", "tel"), ("city", "address-level2")]
+TEXT_INPUTS = [("fullName", "name"), ("phone", "tel"), ("email", "email"), ("city", "address-level2")]
 # The dropdown choices are managed in the admin dashboard, so each select renders
 # its <option>s from b.options (see src/lib/options.ts) instead of from the design.
 SELECTS = ["serviceType", "profession", "nationality"]
@@ -307,12 +307,14 @@ class Converter:
         out_tag = tag
         if tag == "form":
             extra = ["ref={b.formRef}", "onSubmit={b.onSubmit}", "noValidate"]
-        elif tag == "input" and attrs.get("type") in ("text", "tel"):
+        elif tag == "input" and attrs.get("type") in ("text", "tel", "email"):
             name, auto = TEXT_INPUTS[self.text_i]
             self.text_i += 1
             extra = [f'name="{name}"', f'autoComplete="{auto}"']
             if name == "phone":
                 extra.append('inputMode="tel"')
+            if name == "email":
+                extra.append('dir="ltr"')
         elif tag == "input" and attrs.get("type") == "radio":
             extra = [f'value="{RADIO_VALUES[self.radio_i]}"']
             self.radio_i += 1

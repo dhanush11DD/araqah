@@ -22,19 +22,16 @@ The dashboard, the customer payment pages (`/ar/pay/...`, `/en/pay/...`) and the
 
 | Area | Where | What you can do |
 |---|---|---|
-| Overview | `/admin` | Requests today / this week, 14-day chart, requests by stage, service, profession and nationality, payments total, setup checklist |
-| Requests | `/admin/requests` | Everyone who used the Request a worker form: search, filter, export CSV, add an email address and internal notes, move the 8-stage tracking and optionally email the customer |
-| Payment links | `/admin/payments` | Create a secure Moyasar payment link for any amount, copy or email it, cancel it, re-check a payment with Moyasar |
-| Form options | `/admin/form-options` | Add, rename, reorder, hide or delete the Service type, Required profession and Required nationality choices on the website form, in English and Arabic |
-| Mail templates | `/admin/mail` | Edit every automatic email in English and Arabic, preview it, send a test, switch each one on or off |
-| Mail server | `/admin/mail-server` | SMTP host, port, login, From address, staff alert recipients, connection test, test email |
-| Payment gateway | `/admin/payment-gateway` | Moyasar keys and webhook secret, connection test, webhook address |
-| Activity logs | `/admin/logs` | Sign-ins, new requests, customers tracking, stage changes, emails (and failures), payments, settings changes |
+| Overview | `/admin` | Requests today / this week, 14-day chart, requests by stage, service, profession and nationality, newest requests and recent activity |
+| Requests | `/admin/requests` | Everyone who used the Request a worker form: search, filter, export CSV, edit the email address and city, add internal notes, move the 8-stage tracking and, when SMTP is set, email the customer |
+| Activity logs | `/admin/logs` | Sign-ins, new requests, customers tracking, stage changes, team changes |
 | Team | `/admin/team` | Admin and staff accounts, roles, password resets |
 
-Staff accounts can use requests, payment links, form options, mail templates and logs. Only admins can open the mail server and payment gateway settings and manage the team.
+Staff accounts can use requests and logs. Only admins can manage the team.
 
-The website form has no email field (the approved design does not show one), so customer emails (status updates, payment links, receipts) need an email address added by staff on the request, or typed on the payment link.
+**Pages switched off:** Payment links, Form options, Mail templates, Mail server and Payment gateway were removed from the dashboard at the client's request. Their code is kept in folders starting with `_` under `src/app/(admin)/admin/(panel)`, which Next.js does not serve; remove the `_` and add the menu entry in `layout.tsx` to bring one back. Mail is configured only through the `SMTP_*` and `ADMIN_EMAILS` environment variables.
+
+The website form's email field is optional unless the customer asks to be contacted by email.
 
 ## Content not shown
 
@@ -65,8 +62,7 @@ Needs **Node 22.5 or newer** (the app uses Node's built-in SQLite; `package.json
 2. Build command: `npm run build`. Start command: `npm start`. Leave any "root path" setting as `/`. The app answers 200 on `/`, listens on the `PORT` the host gives it and on all addresses (`server.js` handles this).
 3. Set environment variables in the host's panel. Only `SITE_URL` (your https address) is needed to start. Add the SMTP settings and `ADMIN_EMAILS` if you want staff emailed about new requests while the dashboard is off.
 4. **Keep the database file safe.** It is created on first use at `.data/araqah.sqlite` inside the app folder. If your host replaces the app folder on every deploy, requests would be lost, so set `DATABASE_PATH` to a folder that persists, and download a copy of the file regularly as a backup.
-5. To use the dashboard later: set `ADMIN_ENABLED=true`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`, restart, open `/admin`, sign in and change the password. Then fill in Mail server and Payment gateway in the dashboard.
-6. In Moyasar, add the webhook address shown on the Payment gateway page and use the same secret.
+5. To use the dashboard later: set `ADMIN_ENABLED=true`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`, restart, open `/admin`, sign in and change the password. For emails, set the `SMTP_*` and `ADMIN_EMAILS` variables.
 
 Everything the build needs is under `dependencies` in `package.json`, because the host may install without dev dependencies.
 

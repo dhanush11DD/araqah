@@ -4,53 +4,32 @@ import { listActivity } from "@/lib/activity";
 import { requireAdmin } from "@/lib/auth";
 import { fmtDateTime } from "@/lib/format";
 import { optionNames } from "@/lib/options";
-import { formatSar, paymentStats } from "@/lib/payments";
 import { STAGE_NAMES } from "@/lib/requests";
-import { getMoyasarConfig, getSmtpConfig } from "@/lib/settings";
 import { countBy, listRequests, requestStats } from "@/lib/store";
-import { isSmtpReady } from "@/lib/mail";
 
 export const metadata = { title: "Dashboard" };
 
 export default async function Overview({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const user = await requireAdmin();
   const sp = await searchParams;
-  const [stats, pay, names, byStage, byService, byProfession, byNationality, recent, activity, smtp, moyasar] = await Promise.all([
-    requestStats(), paymentStats(), optionNames(), countBy("current_stage"), countBy("service_type"), countBy("profession"), countBy("nationality"),
-    listRequests({}, 1, 6), listActivity({ page: 1, pageSize: 8 }), getSmtpConfig(), getMoyasarConfig(),
+  const [stats, names, byStage, byService, byProfession, byNationality, recent, activity] = await Promise.all([
+    requestStats(), optionNames(), countBy("current_stage"), countBy("service_type"), countBy("profession"), countBy("nationality"),
+    listRequests({}, 1, 6), listActivity({ page: 1, pageSize: 8 }),
   ]);
   const top = (counts: Map<string, number>, kind: "service" | "profession" | "nationality") =>
     [...counts].map(([code, count]) => ({ name: names[kind][code]?.en ?? code, count })).sort((a, b) => b.count - a.count).slice(0, 6);
   const maxTrend = Math.max(1, ...stats.trend.map((t) => t.count));
-  const todo = [
-    !isSmtpReady(smtp) && { text: "The mail server is not set up, so no emails are being sent.", href: "/admin/mail-server" },
-    !smtp.adminEmails.length && { text: "No staff email addresses are set for new-request alerts.", href: "/admin/mail-server" },
-    (!moyasar.publishableKey || !moyasar.secretKey) && { text: "The payment gateway (Moyasar) keys are not set, so payment links cannot be paid.", href: "/admin/payment-gateway" },
-    !moyasar.webhookSecret && { text: "No Moyasar webhook secret is set. Payments still work, but a customer who closes the page early is only confirmed by a manual re-check.", href: "/admin/payment-gateway" },
-  ].filter(Boolean) as { text: string; href: string }[];
 
   return (
     <>
       <PageTop title="Dashboard" intro={`Welcome back, ${user.name}.`}>
-        <Link className="btn gold" href="/admin/payments/new">+ New payment link</Link>
         <Link className="btn" href="/admin/requests">All requests</Link>
       </PageTop>
       {sp.denied && <p className="flash err">That page is for administrators only.</p>}
-      {user.role === "admin" && todo.length > 0 && (
-        <div className="card" style={{ marginBottom: 16, background: "#FFF9E0" }}>
-          <h2>Finish setting up</h2>
-          <ul className="steps" style={{ marginTop: 10 }}>
-            {todo.map((t) => (
-              <li key={t.text}><Badge tone="warn">To do</Badge> <span>{t.text} <Link href={t.href}>Open settings →</Link></span></li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <div className="grid g4">
+      <div className="grid g3">
         <div className="stat dark"><div className="l">Total requests</div><div className="n">{stats.total}</div></div>
         <div className="stat"><div className="l">New today</div><div className="n">{stats.today}</div></div>
         <div className="stat"><div className="l">Last 7 days</div><div className="n">{stats.week}</div></div>
-        <div className="stat"><div className="l">Paid via links</div><div className="n" style={{ fontSize: 24 }}>{formatSar(pay.paidTotal)}</div><div className="muted small">{pay.paidCount} payments · {pay.openCount} open links ({formatSar(pay.openTotal)})</div></div>
       </div>
 
       <div className="split" style={{ marginTop: 16 }}>

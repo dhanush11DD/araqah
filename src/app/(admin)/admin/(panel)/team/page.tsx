@@ -12,7 +12,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
   const users = me.role === "admin" ? await listUsers() : [];
   return (
     <>
-      <PageTop title="Team & account" intro="Dashboard accounts. Admins can change settings and manage the team; staff can work with requests, payment links and mail templates." />
+      <PageTop title="Team & account" intro="Dashboard accounts. Admins can manage the team; staff can work with requests." />
       <Flash ok={param(sp.ok)} err={param(sp.err)} />
       <div className="grid">
         <div>

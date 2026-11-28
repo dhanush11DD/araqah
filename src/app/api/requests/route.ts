@@ -3,7 +3,7 @@ import { logActivity } from "@/lib/activity";
 import { alertStaffOfRequest } from "@/lib/notify";
 import { isActiveOption } from "@/lib/options";
 import { allow, clientIp } from "@/lib/rate-limit";
-import { CONTACT_METHODS, LOCALES, normalizeSaudiMobile } from "@/lib/requests";
+import { CONTACT_METHODS, LOCALES, isEmail, normalizeSaudiMobile } from "@/lib/requests";
 import { createRequest, getRequest, type NewRequest } from "@/lib/store";
 
 function text(value: unknown, max: number) {
@@ -29,6 +29,7 @@ export async function POST(request: Request) {
 
   const fullName = text(body.fullName, 120);
   const phone = normalizeSaudiMobile(text(body.phone, 32));
+  const email = text(body.email, 190).toLowerCase();
   const serviceType = text(body.serviceType, 40);
   const profession = text(body.profession, 40);
   const nationality = text(body.nationality, 40);
@@ -37,6 +38,8 @@ export async function POST(request: Request) {
 
   if (fullName.length < 2) return NextResponse.json({ error: "invalid_name" }, { status: 400 });
   if (!phone) return NextResponse.json({ error: "invalid_phone" }, { status: 400 });
+  // Optional, unless the customer asked to be contacted by email.
+  if (email ? !isEmail(email) : contactMethod === "email") return NextResponse.json({ error: "invalid_email" }, { status: 400 });
 
   try {
     // The dropdown choices are managed in the admin dashboard, so check against the live list.
@@ -50,6 +53,7 @@ export async function POST(request: Request) {
     const newRequest: NewRequest = {
       fullName,
       phone,
+      email: email || null,
       city: text(body.city, 80) || null,
       serviceType,
       profession,

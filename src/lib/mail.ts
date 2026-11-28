@@ -181,7 +181,7 @@ export async function sendMail(mail: Outgoing, context: { actor: string; what: s
   const config = await getSmtpConfig();
   if (!isSmtpReady(config)) {
     await logActivity({ actor: context.actor, kind: "mail", message: `Not sent (mail server not configured): ${context.what} to ${to}`, entity: context.entity, entityId: context.entityId });
-    return { ok: false as const, error: "The mail server is not configured yet (Admin → Mail server)." };
+    return { ok: false as const, error: "The mail server is not configured yet (set the SMTP variables on the server)." };
   }
   try {
     await transport(config).sendMail({ from: config.from || config.user, ...mail });

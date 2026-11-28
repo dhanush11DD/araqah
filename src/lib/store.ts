@@ -5,6 +5,7 @@ import { getDb, now, parseDate, type Row } from "./db";
 export type NewRequest = {
   fullName: string;
   phone: string;
+  email: string | null;
   city: string | null;
   serviceType: string;
   profession: string;
@@ -23,7 +24,6 @@ export type TrackingResult = {
 export type RequestRow = NewRequest & {
   id: number;
   trackingCode: string;
-  email: string | null;
   adminNote: string | null;
   currentStage: number;
   createdAt: Date;
@@ -69,9 +69,9 @@ export async function createRequest(request: NewRequest): Promise<{ id: number; 
     return db.transaction(async (tx) => {
       const { insertId } = await tx.run(
         `INSERT INTO recruitment_requests
-           (tracking_code, full_name, phone, city, service_type, profession, nationality, contact_method, notes, current_stage, locale, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)`,
-        [code, request.fullName, request.phone, request.city, request.serviceType, request.profession, request.nationality, request.contactMethod, request.notes, request.locale, at, at],
+           (tracking_code, full_name, phone, email, city, service_type, profession, nationality, contact_method, notes, current_stage, locale, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)`,
+        [code, request.fullName, request.phone, request.email, request.city, request.serviceType, request.profession, request.nationality, request.contactMethod, request.notes, request.locale, at, at],
       );
       await tx.run("INSERT INTO request_stage_history (request_id, stage, note, actor, created_at) VALUES (?, 1, NULL, 'customer', ?)", [insertId, at]);
       return { id: insertId, trackingCode: code };

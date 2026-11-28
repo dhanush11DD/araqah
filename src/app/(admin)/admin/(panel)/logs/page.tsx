@@ -17,7 +17,7 @@ export default async function LogsPage({ searchParams }: { searchParams: Promise
   const { rows, total } = await listActivity({ kind: kind || undefined, q: q || undefined, page, pageSize: PAGE_SIZE });
   return (
     <>
-      <PageTop title="Activity logs" intro="Sign-ins, new requests, customers tracking their request, stage changes, emails sent (and failures), payments, and every settings change. Times are Riyadh time." />
+      <PageTop title="Activity logs" intro="Sign-ins, new requests, customers tracking their request, stage changes and team changes. Times are Riyadh time." />
       <form className="card filters" method="get" style={{ marginBottom: 16 }}>
         <label className="f wide">Search<input type="search" name="q" defaultValue={q} placeholder="Message, person or request number" /></label>
         <label className="f">Type
@@ -37,7 +37,7 @@ export default async function LogsPage({ searchParams }: { searchParams: Promise
                 <td className="small" style={{ whiteSpace: "nowrap" }}>{fmtDateTime(new Date(`${a.at.replace(" ", "T")}Z`))}</td>
                 <td><Badge tone={a.message.startsWith("FAILED") || a.message.startsWith("Failed") ? "bad" : TONE[a.kind] ?? ""}>{a.kind}</Badge></td>
                 <td>{a.actor}</td>
-                <td>{a.entity === "request" && /^\d+$/.test(a.entityId ?? "") ? <Link href={`/admin/requests/${a.entityId}`}>{a.message}</Link> : a.entity === "payment_link" ? <Link href={`/admin/payments/${a.entityId}`}>{a.message}</Link> : a.message}</td>
+                <td>{a.entity === "request" && /^\d+$/.test(a.entityId ?? "") ? <Link href={`/admin/requests/${a.entityId}`}>{a.message}</Link> : a.message}</td>
                 <td className="muted small mono">{a.ip ?? ""}</td>
               </tr>
             ))}
