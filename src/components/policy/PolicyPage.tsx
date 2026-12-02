@@ -61,8 +61,8 @@ export default function PolicyPage({ locale, slug }: { locale: Locale; slug: Pol
             <p>{t.here}</p>
           </div>
           <div className="policy-help-actions">
-            <a href="tel:0112662266">
-              {t.call} <bdi dir="ltr">011 266 2266</bdi>
+            <a href="tel:920019796">
+              {t.call} <bdi dir="ltr">920019796</bdi>
             </a>
             <a href="mailto:info@araqah.com">{t.email}</a>
           </div>
